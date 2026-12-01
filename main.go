@@ -12,8 +12,6 @@ const (
 	CHUNKS = 8
 )
 
-// generateRandomElements generates a slice of the given size filled with
-// random positive integers. For a non-positive size it returns an empty slice.
 func generateRandomElements(size int) []int {
 	if size <= 0 {
 		return []int{}
@@ -27,8 +25,7 @@ func generateRandomElements(size int) []int {
 	return data
 }
 
-// maximum returns the maximum element of data. It returns 0 for an empty
-// or nil slice, so the function never panics on edge cases.
+
 func maximum(data []int) int {
 	if len(data) == 0 {
 		return 0
@@ -44,15 +41,12 @@ func maximum(data []int) int {
 	return maxValue
 }
 
-// maxChunks splits data into CHUNKS parts, finds the maximum in every part
-// concurrently, and then returns the maximum among those partial results.
+
 func maxChunks(data []int) int {
 	if len(data) == 0 {
 		return 0
 	}
 
-	// If there are fewer elements than chunks, splitting would produce empty
-	// slices, so we simply search the whole slice.
 	if len(data) < CHUNKS {
 		return maximum(data)
 	}
@@ -67,8 +61,6 @@ func maxChunks(data []int) int {
 		startIndex := i * chunkSize
 		endIndex := startIndex + chunkSize
 
-		// The last chunk also takes the remainder of the division, so no
-		// elements are skipped when len(data) is not divisible by CHUNKS.
 		if i == CHUNKS-1 {
 			endIndex = len(data)
 		}
